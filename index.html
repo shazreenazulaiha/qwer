@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upin & Ipin — A Studies of Childhood and Minimalism</title>
+  <meta name="description" content="An editorial portfolio showcasing the creative direction, architectural play, and sensory philosophy of Upin & Ipin from Kampung Durian Runtuh.">
+  
+  <style>
+    /* ----------------------------------------------------
+       Minimalist Monochrome Design System
+       Subject: Upin & Ipin Creative Portfolio
+       ---------------------------------------------------- */
+    /* Google Fonts Imports: Playfair Display (Serif Headings), Source Serif 4 (Serif Body), JetBrains Mono (Mono labels) */
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+    :root {
+      /* Colors */
+      --background: #FFFFFF;
+      --foreground: #000000;
+      --muted: #F5F5F5;
+      --muted-foreground: #525252;
+      --accent: #000000;
+      --accent-foreground: #FFFFFF;
+      --border: #000000;
+      --border-light: #E5E5E5;
+      --card: #FFFFFF;
+      --card-foreground: #000000;
+      --ring: #000000;
+      /* Font Stacks */
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-body: "Source Serif 4", Georgia, serif;
+      --font-mono: "JetBrains Mono", monospace;
+      /* Spacing Primitives */
+      --container-max-width: 72rem; /* 1152px */
+    }
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important; /* STRICT REQUIREMENT: No rounded corners ever */
+    }
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: var(--font-body);
+      line-height: 1.625;
+      letter-spacing: 0;
+      overflow-x: hidden;
+      position: relative;
+    }
+    /* Skip Link for Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 0;
+      background: var(--foreground);
+      color: var(--background);
+      padding: 1rem 2rem;
+      z-index: 9999;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      border: 1px solid var(--background);
+    }
+    .skip-link:focus-visible {
+      top: 0;
+      outline: 3px solid var(--foreground);
+      outline-offset: 3px;
+    }
+    /* Global Textures Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+      /* Noise Texture (global, for paper-like quality) */
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      opacity: 0.02;
+    }
+    /* Primary Pattern: Horizontal Lines (Global Background Pattern) */
+    .global-lines {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 1px,
+        #000 1px,
+        #000 2px
+      );
+      background-size: 100% 4px;
+      opacity: 0.015;
+      z-index: 1;
+    }
+    /* Secondary Pattern: Grid (for editorial sections) */
+    .pattern-grid {
+      background-image:
+        linear-gradient(#00000008 1px, transparent 1px),
+        linear-gradient(90deg, #00000008 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 1;
+    }
+    /* Diagonal Lines (for timeline/process sections) */
+    .pattern-diagonal {
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        #00000008 40px,
+        #00000008 42px
+      );
+    }
+    /* Inverted Section Textures */
+    /* Vertical lines for Stats (White lines on black) */
+    .pattern-vertical-white {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 3px,
+        #ffffff 3px,
+        #ffffff 4px
+      );
+      background-size: 4px 100%;
+      opacity: 0.03;
+    }
+    /* Radial gradient for Final CTA (White soft glow on black) */
+    .pattern-radial-white {
+      background-image: radial-gradient(
+        circle at top center,
+        #ffffff,
+        transparent 70%
+      );
+      opacity: 0.05;
+    }
+    /* Typography scale classes */
+    .text-xs { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .text-sm { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: 0.05em; }
+    .text-base { font-family: var(--font-body); font-size: 1rem; }
+    .text-lg { font-family: var(--font-body); font-size: 1.125rem; }
+    .text-xl { font-family: var(--font-body); font-size: 1.25rem; line-height: 1.5; }
+    .text-2xl { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
+    .text-3xl { font-family: var(--font-display); font-size: 2rem; font-weight: 500; line-height: 1.2; }
+    .text-4xl { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 1.1; }
+    .text-5xl { font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; line-height: 1.05; }
+    .text-6xl { font-family: var(--font-display); font-size: 4.5rem; font-weight: 700; line-height: 1; }
+    .text-7xl { font-family: var(--font-display); font-size: 5.5rem; font-weight: 800; line-height: 0.95; }
+    .text-8xl { font-family: var(--font-display); font-size: 7.5rem; font-weight: 900; line-height: 0.9; }
+    .text-9xl { font-family: var(--font-display); font-size: 9.5rem; font-weight: 900; line-height: 0.85; }
+    @media (max-width: 768px) {
+      .text-7xl { font-size: 4rem; }
+      .text-8xl { font-size: 5rem; }
+      .text-9xl { font-size: 6rem; }
+    }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-tighter { letter-spacing: -0.05em; }
+    .tracking-widest { letter-spacing: 0.15em; text-transform: uppercase; }
+    .leading-none { line-height: 1; }
+    .leading-relaxed { line-height: 1.625; }
+    .font-italic { font-style: italic; }
+    /* Container & Layout */
+    .container {
+      width: 100%;
+      max-width: var(--container-max-width);
+      margin-right: auto;
+      margin-left: auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+    @media (min-width: 768px) {
+      .container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .container {
+        padding-left: 3rem;
+        padding-right: 3rem;
+      }
+    }
+    /* Section styling with thick black borders */
+    section {
+      position: relative;
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      section {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      section {
+        padding-top: 10rem;
+        padding-bottom: 10rem;
+      }
+    }
+    /* Horizontal Rules (Section Dividers) */
+    .hr-hairline { border: none; border-top: 1px solid var(--border-light); margin: 0; }
+    .hr-thin { border: none; border-top: 1px solid var(--border); margin: 0; }
+    .hr-medium { border: none; border-top: 2px solid var(--border); margin: 0; }
+    .hr-thick { border: none; border-top: 4px solid var(--border); margin: 0; }
+    .hr-ultra { border: none; border-top: 8px solid var(--border); margin: 0; }
+    /* Grid Layout Elements */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .grid-12 {
+        gap: 2rem;
+      }
+    }
+    /* Navigation Bar */
+    nav {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 0;
+      position: sticky;
+      top: 0;
+      background-color: var(--background);
+      z-index: 100;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--foreground);
+      letter-spacing: -0.05em;
+      border: 2px solid var(--border);
+      padding: 0.25rem 0.75rem;
+    }
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+    }
+    .nav-links a {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      text-decoration: none;
+      color: var(--foreground);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid transparent;
+      transition: border-bottom-color 100ms steps(1);
+    }
+    .nav-links a:hover {
+      border-bottom: 1px solid var(--foreground);
+    }
+    .nav-links a:focus-visible {
+      outline: none;
+      border: 1px solid var(--foreground);
+      padding: 0.25rem 0.5rem;
+    }
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      border: none;
+      transition: none; /* Instant transitions */
+      text-align: center;
+      height: 48px;
+    }
+    .btn-primary {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    .btn-primary:hover {
+      background-color: var(--background);
+      color: var(--foreground);
+      box-shadow: inset 0 0 0 2px var(--border);
+    }
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--foreground);
+      outline-offset: 3px;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--foreground);
+      border: 2px solid var(--border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    .btn-secondary:focus-visible {
+      outline: 3px solid var(--foreground);
+      outline-offset: 3px;
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--foreground);
+      padding-left: 0;
+      padding-right: 0;
+      height: auto;
+    }
+    .btn-ghost:hover {
+      text-decoration: underline;
+    }
+    .btn-ghost:focus-visible {
+      outline: 3px solid var(--foreground);
+      outline-offset: 2px;
+    }
+    /* Cards & Containers */
+    .card-standard {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .card-standard-hover {
+      transition: background-color 100ms, color 100ms;
+    }
+    .card-standard-hover:hover {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    .card-standard-hover:hover .text-muted-fg {
+      color: var(--border-light);
+    }
+    .card-standard-hover:hover .btn-ghost {
+      color: var(--background);
+    }
+    .card-standard-hover:hover .hr-hairline {
+      border-top-color: #525252;
+    }
+    .card-standard-hover:hover svg {
+      stroke: var(--background) !important;
+    }
+    .card-inverted {
+      background-color: var(--foreground);
+      color: var(--background);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      border: none;
+    }
+    .card-borderless {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+    }
+    /* Form inputs styling */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 2rem;
+    }
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: var(--foreground);
+    }
+    .form-input {
+      background-color: var(--background);
+      border: none;
+      border-bottom: 2px solid var(--border);
+      padding: 0.75rem 0.5rem;
+      font-family: var(--font-body);
+      font-size: 1.125rem;
+      color: var(--foreground);
+      transition: border-bottom-width 100ms step-end;
+    }
+    .form-input::placeholder {
+      color: var(--muted-foreground);
+      font-style: italic;
+      opacity: 0.7;
+    }
+    .form-input:focus {
+      outline: none;
+      border-bottom-width: 4px;
+    }
+    textarea.form-input {
+      min-height: 120px;
+      resize: vertical;
+    }
+    /* Text Muting helpers */
+    .text-muted-fg {
+      color: var(--muted-foreground);
+      transition: color 100ms;
+    }
+    /* Perspective Switcher */
+    .perspective-selector {
+      display: flex;
+      border: 2px solid var(--border);
+    }
+    .perspective-btn {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background-color 100ms, color 100ms;
+    }
+    .perspective-btn:focus-visible {
+      outline: 2px solid var(--foreground);
+      outline-offset: -2px;
+    }
+    .perspective-btn.active {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    /* ----------------------------------------------------
+       Specific Sections / Components Stylings
+       ---------------------------------------------------- */
+    /* Hero elements */
+    .hero-punc {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--border);
+      margin-left: 0.5rem;
+      vertical-align: baseline;
+    }
+    /* Boxed Drop Cap (for detail sections) */
+    .drop-cap-box::first-letter {
+      float: left;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 0.8;
+      padding: 0.5rem 0.75rem;
+      margin-right: 0.75rem;
+      margin-top: 0.25rem;
+      border: 2px solid var(--border);
+      font-weight: 800;
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    /* Double thickness vector borders and scale effects */
+    .editorial-vector-container {
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background-color: #FFFFFF;
+      transition: border-width 100ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 16/10;
+    }
+    .editorial-vector-container.hover-thicken:hover {
+      border-width: 4px;
+    }
+    .editorial-vector {
+      width: 100%;
+      height: 100%;
+      transition: transform 300ms ease-out;
+    }
+    .editorial-vector-container:hover .editorial-vector {
+      transform: scale(1.03);
+    }
+    /* Large Editorial Pull Quotes */
+    .pull-quote {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1.3;
+      font-weight: 500;
+      font-style: italic;
+      padding: 1.5rem 0 1.5rem 3rem;
+      border-left: 4px solid var(--border);
+    }
+    @media (min-width: 768px) {
+      .pull-quote {
+        font-size: 3rem;
+      }
+    }
+    .pull-quote::before {
+      content: "“";
+      position: absolute;
+      left: 0.5rem;
+      top: -1.5rem;
+      font-size: 8rem;
+      font-family: var(--font-display);
+      opacity: 0.1;
+      line-height: 1;
+    }
+    /* Stats panel */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    /* Soundboard panel */
+    .soundboard-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 1rem;
+    }
+    @media (min-width: 640px) {
+      .soundboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .soundboard-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .sound-btn {
+      background: var(--background);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 100ms, color 100ms;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 130px;
+    }
+    .sound-btn:hover {
+      background-color: var(--foreground);
+      color: var(--background);
+    }
+    .sound-btn:hover .text-muted-fg {
+      color: var(--border-light);
+    }
+    .sound-btn:focus-visible {
+      outline: 3px solid var(--foreground);
+      outline-offset: 3px;
+    }
+    /* Decorative grid helper */
+    .grid-box {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 250px;
+    }
+    /* Responsive columns classes */
+    .col-12 { grid-column: span 12; }
+    .col-6 { grid-column: span 12; }
+    .col-5 { grid-column: span 12; }
+    .col-7 { grid-column: span 12; }
+    .col-4 { grid-column: span 12; }
+    .col-8 { grid-column: span 12; }
+    .col-3 { grid-column: span 12; }
+    @media (min-width: 768px) {
+      .col-6 { grid-column: span 6; }
+      .col-5 { grid-column: span 5; }
+      .col-7 { grid-column: span 7; }
+      .col-4 { grid-column: span 4; }
+      .col-8 { grid-column: span 8; }
+      .col-3 { grid-column: span 3; }
+    }
+    /* Footer styling */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 4rem 0;
+      background-color: var(--background);
+    }
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    @media (min-width: 768px) {
+      .footer-content {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    /* Audio notifications banner */
+    .audio-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--foreground);
+      color: var(--background);
+      padding: 1rem 1.5rem;
+      z-index: 1000;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid var(--background);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 150ms ease-out, transform 150ms ease-out;
+    }
+    .audio-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Perspective Switch Animations & Variations */
+    body[data-perspective="upin"] .upin-active-border {
+      border-width: 3px;
+    }
+    body[data-perspective="ipin"] .ipin-active-border {
+      border-width: 3px;
+    }
+    body[data-perspective="upin"] .view-upin-only { display: block; }
+    body[data-perspective="upin"] .view-ipin-only { display: none; }
+    body[data-perspective="ipin"] .view-upin-only { display: none; }
+    body[data-perspective="ipin"] .view-ipin-only { display: block; }
+    /* Animated hairline layout detail */
+    .hero-decorative-line {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    .line-stretch {
+      flex-grow: 1;
+      height: 4px;
+      background-color: var(--foreground);
+    }
+    .square-marker {
+      width: 16px;
+      height: 16px;
+      border: 4px solid var(--foreground);
+      background-color: var(--background);
+    }
+  </style>
+</head>
+<body data-perspective="upin">
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Global subtle textures layer -->
+  <div class="global-lines"></div>
+  <!-- HEADER & NAVIGATION -->
+  <nav aria-label="Main Navigation">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo" aria-label="Upin & Ipin Home">U&I</a>
+      
+      <ul class="nav-links">
+        <li><a href="#about">The Directors</a></li>
+        <li><a href="#works">Selected Works</a></li>
+        <li><a href="#philosophy">Manifesto</a></li>
+        <li><a href="#soundboard">Soundboard</a></li>
+        <li><a href="#inquiry">Inquiry</a></li>
+      </ul>
+      <!-- Perspective Switcher -->
+      <div class="perspective-selector" role="radiogroup" aria-label="Select Creative Perspective">
+        <button class="perspective-btn active" id="btn-perspective-upin" role="radio" aria-checked="true" data-target="upin" title="Switch to Upin's Structured Perspective">
+          UPIN (1)
+        </button>
+        <button class="perspective-btn" id="btn-perspective-ipin" role="radio" aria-checked="false" data-target="ipin" title="Switch to Ipin's Minimalist Perspective">
+          IPIN (0)
+        </button>
+      </div>
+    </div>
+  </nav>
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section id="hero" class="pattern-grid">
+      <div class="container">
+        
+        <div class="grid-12">
+          
+          <div class="col-7">
+            <span class="text-xs text-muted-fg tracking-widest">A Creative Monograph</span>
+            
+            <!-- Dynamic Hero Headline based on perspective -->
+            <div class="view-upin-only">
+              <h1 class="text-9xl tracking-tighter leading-none font-italic" style="margin-top: 1rem;">
+                BETUL<span class="hero-punc"></span>
+              </h1>
+              <p class="text-3xl font-italic text-muted-fg" style="margin-top: 1rem;">
+                "Threefold validation is not an accent; it is our foundation."
+              </p>
+            </div>
+            
+            <div class="view-ipin-only">
+              <h1 class="text-9xl tracking-tighter leading-none" style="margin-top: 1rem;">
+                AYAM<span class="hero-punc"></span>
+              </h1>
+              <p class="text-3xl font-italic text-muted-fg" style="margin-top: 1rem;">
+                "Crispy minimalism. Fried, raw, stripped of all ornament."
+              </p>
+            </div>
+            <!-- Hero Decorative Line (Bold Choice #2) -->
+            <div class="hero-decorative-line" aria-hidden="true">
+              <div class="square-marker"></div>
+              <div class="line-stretch"></div>
+              <div class="square-marker"></div>
+            </div>
+            <p class="text-xl drop-cap-box leading-relaxed text-muted-fg" style="margin-top: 2rem; max-width: 500px;">
+              Born in Kampung Durian Runtuh, the twin directors Upin & Ipin challenge the boundaries of childhood curiosity and spatial geometry. Through structured play and absolute truth validation, they define modern rural avant-garde.
+            </p>
+            <div style="margin-top: 3rem; display: flex; gap: 1rem;">
+              <a href="#works" class="btn btn-primary">View Works &rarr;</a>
+              <a href="#inquiry" class="btn btn-secondary">Get In Touch</a>
+            </div>
+          </div>
+          <!-- Hero Editorial SVG Layout (Bold Choice #1) -->
+          <div class="col-5" style="display: flex; align-items: center; justify-content: center;">
+            <div class="editorial-vector-container hover-thicken" style="width: 100%; aspect-ratio: 1/1; border: 4px solid var(--border);">
+              <svg class="editorial-vector" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vector portrait of Upin and Ipin silhouettes">
+                <!-- Grid background inside the SVG canvas -->
+                <defs>
+                  <pattern id="svg-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E5E5E5" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#svg-grid)" />
+                <rect width="100%" height="100%" fill="#FFFFFF" fill-opacity="0.2" />
+                <!-- Framing border -->
+                <rect x="20" y="20" width="360" height="360" stroke="#000000" stroke-width="2" />
+                <!-- Central Dividing Axis -->
+                <line x1="200" y1="20" x2="200" y2="380" stroke="#000000" stroke-width="1" stroke-dasharray="4 4" />
+                <!-- Left Twin Profile (Upin - 1 Hair) -->
+                <!-- Hair Strand (Upin) -->
+                <path d="M 120 160 Q 120 100 135 100 Q 150 100 150 145" stroke="#000000" stroke-width="3" fill="none" class="view-upin-only" style="stroke-width: 5px;" />
+                <path d="M 120 160 Q 120 100 135 100 Q 150 100 150 145" stroke="#000000" stroke-width="3" fill="none" class="view-ipin-only" />
+                <circle cx="135" cy="220" r="60" fill="#000000" />
+                <rect x="110" y="260" width="50" height="80" fill="#000000" />
+                <!-- Upin's Blue Tank Top Identity Label (Monochrome Representation) -->
+                <text x="135" y="310" fill="#FFFFFF" font-family="JetBrains Mono" font-size="28" font-weight="900" text-anchor="middle">U</text>
+                <!-- Right Twin Profile (Ipin - Bald) -->
+                <!-- Bald head, completely round, no hair path -->
+                <circle cx="265" cy="220" r="60" fill="none" stroke="#000000" stroke-width="3" />
+                <circle cx="265" cy="220" r="50" fill="#000000" class="view-ipin-only" />
+                <rect x="240" y="260" width="50" height="80" fill="none" stroke="#000000" stroke-width="3" />
+                <rect x="240" y="260" width="50" height="80" fill="#000000" class="view-ipin-only" />
+                <!-- Ipin's Yellow Tank Top Identity Label (Monochrome Representation) -->
+                <text x="265" y="310" fill="#000000" font-family="JetBrains Mono" font-size="28" font-weight="900" text-anchor="middle" class="view-upin-only">I</text>
+                <text x="265" y="310" fill="#FFFFFF" font-family="JetBrains Mono" font-size="28" font-weight="900" text-anchor="middle" class="view-ipin-only">I</text>
+                <!-- Architectural Annotation Text -->
+                <text x="35" y="50" font-family="JetBrains Mono" font-size="10" fill="#525252">SCALE: 1:1.0</text>
+                <text x="35" y="65" font-family="JetBrains Mono" font-size="10" fill="#525252">REF: DURIAN-02</text>
+                <text x="365" y="50" font-family="JetBrains Mono" font-size="10" fill="#525252" text-anchor="end">SUBJECT: TWINS</text>
+                
+                <!-- Graphic overlay elements -->
+                <circle cx="200" cy="200" r="10" stroke="#000000" stroke-width="1" fill="#FFFFFF" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr class="hr-thick">
+    <!-- THE DIRECTORS SECTION (BIO) -->
+    <section id="about" class="pattern-diagonal">
+      <div class="container">
+        
+        <div style="margin-bottom: 5rem;">
+          <span class="text-xs text-muted-fg tracking-widest">Co-Founders & Creative Minds</span>
+          <h2 class="text-5xl tracking-tight" style="margin-top: 0.5rem;">The Creative Directors</h2>
+        </div>
+        <div class="grid-12">
+          
+          <!-- UPIN CARD -->
+          <div class="col-6">
+            <div class="card-standard card-standard-hover upin-card" id="card-director-upin">
+              <span class="text-xs text-muted-fg tracking-widest">Director 01</span>
+              <h3 class="text-3xl" style="margin-top: 1rem; margin-bottom: 0.5rem;">Upin</h3>
+              <p class="text-sm text-muted-fg" style="margin-bottom: 2rem; font-family: var(--font-mono); text-transform: uppercase;">
+                Chief Hair Strategist & Validation Lead
+              </p>
+              
+              <hr class="hr-hairline" style="margin-bottom: 2rem;">
+              <p class="text-base text-muted-fg leading-relaxed" style="flex-grow: 1;">
+                Upin approaches design with structured rigor. As the older twin (by five minutes), his leadership is punctuated by a singular hair strand—a crowning focal point that dictates his visual balance. He is the author of the <span class="upin-highlight font-italic">Threefold Validation Principle</span> ("Betul, betul, betul"), creating architectural consensus in everything from village operations to kitchen diplomacy.
+              </p>
+              <div style="margin-top: 3rem;">
+                <span class="text-xs text-muted-fg tracking-widest" style="display: block; margin-bottom: 0.5rem;">Signature Philosophy</span>
+                <span class="text-xl font-italic" style="font-weight: 700;">"Structure is truth."</span>
+              </div>
+            </div>
+          </div>
+          <!-- IPIN CARD -->
+          <div class="col-6">
+            <div class="card-standard card-standard-hover ipin-card" id="card-director-ipin">
+              <span class="text-xs text-muted-fg tracking-widest">Director 02</span>
+              <h3 class="text-3xl" style="margin-top: 1rem; margin-bottom: 0.5rem;">Ipin</h3>
+              <p class="text-sm text-muted-fg" style="margin-bottom: 2rem; font-family: var(--font-mono); text-transform: uppercase;">
+                Chief of Bald Design & Culinary Minimalism
+              </p>
+              
+              <hr class="hr-hairline" style="margin-bottom: 2rem;">
+              <p class="text-base text-muted-fg leading-relaxed" style="flex-grow: 1;">
+                Ipin represents absolute reduction. By rejecting the ornament of hair, he embodies the pure, flat geometric envelope of bald design. His research is sensory-driven, focusing heavily on <span class="ipin-highlight font-italic">Culinary Materialism</span> (specifically the crispness and golden ratios of fried chicken). His silence is brief, only interrupted by profound culinary statements.
+              </p>
+              <div style="margin-top: 3rem;">
+                <span class="text-xs text-muted-fg tracking-widest" style="display: block; margin-bottom: 0.5rem;">Signature Philosophy</span>
+                <span class="text-xl font-italic" style="font-weight: 700;">"Reduction is delicious."</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr class="hr-thick">
+    <!-- SELECTED WORKS SECTION -->
+    <section id="works" class="pattern-grid">
+      <div class="container">
+        
+        <div style="margin-bottom: 5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem;">
+          <div>
+            <span class="text-xs text-muted-fg tracking-widest">Selected Monographs</span>
+            <h2 class="text-5xl tracking-tight" style="margin-top: 0.5rem;">Major Works</h2>
+          </div>
+          <p class="text-lg text-muted-fg" style="max-width: 400px; font-family: var(--font-mono); text-transform: uppercase;">
+            AN INVESTIGATION INTO RECYCLABLE TRANSPORT, POULTRY ARCHITECTURE, AND LOCAL BIO-GRAVITY.
+          </p>
+        </div>
+        <div class="grid-12">
+          <!-- PROJECT 1: COCONUT BRANCH CHARIOT -->
+          <div class="col-6">
+            <div style="margin-bottom: 2.5rem;">
+              <div class="editorial-vector-container hover-thicken" style="margin-bottom: 1.5rem;">
+                <!-- Coconut Chariot SVG Diagram -->
+                <svg class="editorial-vector" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Technical blueprint of a coconut pelepah toy carriage">
+                  <!-- Grid -->
+                  <defs>
+                    <pattern id="svg-grid-sm" width="20" height="20" patternUnits="userSpaceOnUse">
+                      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F0F0F0" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#svg-grid-sm)" />
+                  <rect width="100%" height="100%" fill="#FFFFFF" fill-opacity="0.4" />
+                  
+                  <!-- Architectural borders -->
+                  <rect x="10" y="10" width="480" height="280" stroke="#000000" stroke-width="1" />
+                  
+                  <!-- Chariot Blueprint Line Art -->
+                  <!-- Frond Stem (Base) -->
+                  <path d="M 50 180 C 150 180, 350 200, 450 160" stroke="#000000" stroke-width="3" fill="none" />
+                  <path d="M 50 185 C 150 185, 350 205, 450 165" stroke="#000000" stroke-width="1" fill="none" />
+                  
+                  <!-- Leaflets (Simplified abstract lines) -->
+                  <line x1="80" y1="180" x2="60" y2="220" stroke="#000000" stroke-width="1" />
+                  <line x1="120" y1="181" x2="100" y2="222" stroke="#000000" stroke-width="1" />
+                  <line x1="160" y1="183" x2="140" y2="225" stroke="#000000" stroke-width="1" />
+                  <line x1="200" y1="185" x2="180" y2="228" stroke="#000000" stroke-width="1" />
+                  <line x1="240" y1="188" x2="220" y2="230" stroke="#000000" stroke-width="1" />
+                  <line x1="280" y1="191" x2="260" y2="232" stroke="#000000" stroke-width="1" />
+                  <line x1="320" y1="194" x2="300" y2="234" stroke="#000000" stroke-width="1" />
+                  
+                  <!-- Handlebars (Rope link) -->
+                  <path d="M 450 162 L 420 80 L 400 80" stroke="#000000" stroke-dasharray="2 2" stroke-width="1.5" fill="none" />
+                  
+                  <!-- Dimensions & Notation -->
+                  <line x1="50" y1="260" x2="450" y2="260" stroke="#000000" stroke-width="1" />
+                  <path d="M 50 255 L 50 265 M 450 255 L 450 265" stroke="#000000" stroke-width="1" />
+                  <text x="250" y="252" font-family="JetBrains Mono" font-size="10" fill="#000000" text-anchor="middle">SPAN: 1200mm</text>
+                  
+                  <text x="20" y="30" font-family="JetBrains Mono" font-size="10" fill="#000000">FIG. 01 — KINETIC CARRIAGE (PELEPAH KELAPA)</text>
+                  <text x="480" y="30" font-family="JetBrains Mono" font-size="10" fill="#525252" text-anchor="end">REV.01</text>
+                  
+                  <!-- Pulled vector point details -->
+                  <circle cx="450" cy="162" r="3" fill="#000000" />
+                  <circle cx="420" cy="80" r="3" fill="#000000" />
+                  <circle cx="50" cy="180" r="3" fill="#000000" />
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="text-xs text-muted-fg tracking-widest">Project 01 — Transport System</span>
+                <span class="text-xs text-muted-fg font-italic">May 2026</span>
+              </div>
+              <h3 class="text-2xl font-italic" style="margin-top: 0.5rem; margin-bottom: 1rem;">The Coconut Branch Chariot</h3>
+              <p class="text-base text-muted-fg leading-relaxed">
+                An investigation into low-gravity, zero-emission transportation using biological waste. By utilizing the structured tensile strength of coconut tree fronds (pelepah), the directors designed a kinetic vehicle that relies on human propulsion. The design demonstrates how localized agricultural matter can replace mechanical engines.
+              </p>
+            </div>
+          </div>
+          <!-- PROJECT 2: FRIED CHICKEN DIALOGUES -->
+          <div class="col-6">
+            <div style="margin-bottom: 2.5rem;">
+              <div class="editorial-vector-container hover-thicken" style="margin-bottom: 1.5rem;">
+                <!-- Fried Chicken Culinary Architecture SVG -->
+                <svg class="editorial-vector" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vector illustration of a crispy drumstick on a plate">
+                  <!-- Grid -->
+                  <rect width="100%" height="100%" fill="url(#svg-grid-sm)" />
+                  <rect width="100%" height="100%" fill="#FFFFFF" fill-opacity="0.4" />
+                  
+                  <rect x="10" y="10" width="480" height="280" stroke="#000000" stroke-width="1" />
+                  
+                  <!-- Plate (Isometric ellipse) -->
+                  <ellipse cx="250" cy="180" rx="140" ry="70" stroke="#000000" stroke-width="1" fill="#FFFFFF" />
+                  <ellipse cx="250" cy="180" rx="120" ry="60" stroke="#525252" stroke-width="1" stroke-dasharray="3 3" fill="none" />
+                  <ellipse cx="250" cy="180" rx="100" ry="50" stroke="#000000" stroke-width="1.5" fill="none" />
+                  
+                  <!-- Fried Chicken Drumstick Silhouette & Texture -->
+                  <!-- Golden Ratio overlay lines -->
+                  <line x1="160" y1="180" x2="340" y2="120" stroke="#525252" stroke-width="0.5" />
+                  <circle cx="210" cy="155" r="30" stroke="#525252" stroke-width="0.5" stroke-dasharray="2 2" fill="none" />
+                  <!-- Meat part -->
+                  <path d="M 160 170 C 150 140, 190 110, 240 120 C 270 125, 290 150, 290 170 C 290 190, 240 210, 190 200 C 170 195, 160 185, 160 170 Z" fill="#000000" />
+                  
+                  <!-- Bone part -->
+                  <path d="M 285 160 L 340 140 M 290 170 L 345 150" stroke="#000000" stroke-width="3" fill="none" />
+                  <path d="M 340 140 C 345 130, 360 140, 350 145 C 360 150, 350 160, 345 150" stroke="#000000" stroke-width="2" fill="none" />
+                  
+                  <!-- Crisp highlights (Stylized line shading) -->
+                  <path d="M 180 140 Q 200 130 220 145" stroke="#FFFFFF" stroke-width="2" fill="none" />
+                  <path d="M 210 170 Q 230 180 250 165" stroke="#FFFFFF" stroke-width="1.5" fill="none" />
+                  <path d="M 175 165 Q 185 175 200 160" stroke="#FFFFFF" stroke-width="1" fill="none" />
+                  
+                  <text x="20" y="30" font-family="JetBrains Mono" font-size="10" fill="#000000">PROJECT 02 — THE FRIED CHICKEN DIALOGUES</text>
+                  <text x="480" y="270" font-family="JetBrains Mono" font-size="10" fill="#525252" text-anchor="end">STUDY: CRUST-RATIO</text>
+                  
+                  <!-- Labels -->
+                  <text x="370" y="130" font-family="JetBrains Mono" font-size="10" fill="#000000">OSSEOUS OUTFLOW (BONE)</text>
+                  <line x1="365" y1="130" x2="330" y2="142" stroke="#000000" stroke-width="1" />
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="text-xs text-muted-fg tracking-widest">Project 02 — Sensory Research</span>
+                <span class="text-xs text-muted-fg font-italic">April 2026</span>
+              </div>
+              <h3 class="text-2xl font-italic" style="margin-top: 0.5rem; margin-bottom: 1rem;">The Fried Chicken Dialogues</h3>
+              <p class="text-base text-muted-fg leading-relaxed">
+                A thesis on culinary minimalism, investigating the structural integrity of crispy batter. Driven by Ipin's unwavering devotion, this design series explores the texture, crust density, and auditory decibel level of fresh fried chicken. It rejects traditional plate decorations in favor of a raw, centered protein layout.
+              </p>
+            </div>
+          </div>
+          <!-- PROJECT 3: SPIDER HUNT EXPEDITION -->
+          <div class="col-6">
+            <div style="margin-bottom: 2.5rem;">
+              <div class="editorial-vector-container hover-thicken" style="margin-bottom: 1.5rem;">
+                <!-- Spider Hunt SVG Diagram -->
+                <svg class="editorial-vector" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vector illustration of a spider in a matchbox grid">
+                  <rect width="100%" height="100%" fill="url(#svg-grid-sm)" />
+                  <rect width="100%" height="100%" fill="#FFFFFF" fill-opacity="0.4" />
+                  
+                  <rect x="10" y="10" width="480" height="280" stroke="#000000" stroke-width="1" />
+                  
+                  <!-- Matchbox Slide Outer Frame -->
+                  <rect x="120" y="70" width="260" height="160" stroke="#000000" stroke-width="3" fill="#FFFFFF" />
+                  <!-- Matchbox Slide Inner Drawer (pulled out slightly) -->
+                  <rect x="160" y="80" width="200" height="140" stroke="#000000" stroke-width="1" stroke-dasharray="2 2" fill="none" />
+                  
+                  <!-- Geometric Spider inside -->
+                  <circle cx="250" cy="150" r="10" fill="#000000" />
+                  <ellipse cx="250" cy="162" rx="14" ry="10" fill="#000000" />
+                  
+                  <!-- Legs (Stark lines) -->
+                  <!-- Left legs -->
+                  <path d="M 240 150 Q 200 130 180 140" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 240 152 Q 190 150 175 170" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 240 154 Q 190 170 185 200" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 240 156 Q 200 190 200 210" stroke="#000000" stroke-width="1.5" fill="none" />
+                  
+                  <!-- Right legs -->
+                  <path d="M 260 150 Q 300 130 320 140" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 260 152 Q 310 150 325 170" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 260 154 Q 310 170 315 200" stroke="#000000" stroke-width="1.5" fill="none" />
+                  <path d="M 260 156 Q 300 190 300 210" stroke="#000000" stroke-width="1.5" fill="none" />
+                  
+                  <!-- Math measurements labels -->
+                  <text x="250" y="60" font-family="JetBrains Mono" font-size="8" fill="#525252" text-anchor="middle">CONTAINMENT BOX (SLIDE)</text>
+                  <text x="20" y="30" font-family="JetBrains Mono" font-size="10" fill="#000000">PROJECT 03 — ARACHNID SURVEY (SPIDER HUNT)</text>
+                  <text x="20" y="270" font-family="JetBrains Mono" font-size="10" fill="#525252">LOC: JUNGLE PERIMETER</text>
+                  
+                  <!-- Spider web detail in corner -->
+                  <path d="M 10 10 L 80 80 M 10 30 C 30 30, 40 10, 40 10 M 10 50 C 50 50, 60 10, 60 10" stroke="#E5E5E5" stroke-width="1" fill="none" />
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="text-xs text-muted-fg tracking-widest">Project 03 — Ecological Study</span>
+                <span class="text-xs text-muted-fg font-italic">March 2026</span>
+              </div>
+              <h3 class="text-2xl font-italic" style="margin-top: 0.5rem; margin-bottom: 1rem;">The Spider Hunt Expedition</h3>
+              <p class="text-base text-muted-fg leading-relaxed">
+                An ecological grid catalog of arachnids found inside the rural perimeter of Kampung Durian Runtuh. Using recycled matches packaging as micro-containment systems, the team analyzed the geometry of webs, leg spans, and combat patterns. The project emphasizes low-impact field biology.
+              </p>
+            </div>
+          </div>
+          <!-- PROJECT 4: LEGEND OF DURIAN RUNTUH -->
+          <div class="col-6">
+            <div style="margin-bottom: 2.5rem;">
+              <div class="editorial-vector-container hover-thicken" style="margin-bottom: 1.5rem;">
+                <!-- Durian Half Cut Blueprint SVG -->
+                <svg class="editorial-vector" viewBox="0 0 500 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Vector architectural drawing of a durian fruit cut in half">
+                  <rect width="100%" height="100%" fill="url(#svg-grid-sm)" />
+                  <rect width="100%" height="100%" fill="#FFFFFF" fill-opacity="0.4" />
+                  
+                  <rect x="10" y="10" width="480" height="280" stroke="#000000" stroke-width="1" />
+                  
+                  <!-- Durian outer shell (abstract polygon spikes) -->
+                  <!-- Center at 250, 150 -->
+                  <path d="M 250 50 L 270 55 L 285 45 L 300 65 L 325 60 L 330 85 L 355 80 L 350 105 L 370 115 L 360 140 L 375 155 L 355 170 L 360 195 L 340 205 L 335 230 L 315 230 L 305 250 L 285 240 L 270 255 L 250 240 L 230 255 L 215 240 L 195 250 L 185 230 L 165 230 L 160 205 L 140 195 L 145 170 L 125 155 L 140 140 L 130 115 L 150 105 L 145 80 L 170 85 L 175 60 L 200 65 L 215 45 L 230 55 Z" stroke="#000000" stroke-width="2" fill="none" />
+                  
+                  <!-- Inside Cross Section -->
+                  <circle cx="250" cy="150" r="85" stroke="#000000" stroke-width="1" stroke-dasharray="2 2" fill="none" />
+                  
+                  <!-- Pods (Arils) -->
+                  <!-- Pod 1 -->
+                  <path d="M 215 130 C 215 110, 245 110, 245 130 C 245 150, 215 150, 215 130 Z" fill="#000000" />
+                  <!-- Pod 2 -->
+                  <path d="M 255 130 C 255 110, 285 110, 285 130 C 285 150, 255 150, 255 130 Z" fill="#000000" />
+                  <!-- Pod 3 -->
+                  <path d="M 235 175 C 235 155, 265 155, 265 175 C 265 195, 235 195, 235 175 Z" fill="#000000" />
+                  <!-- Spikes details -->
+                  <line x1="250" y1="50" x2="250" y2="20" stroke="#000000" stroke-width="1" />
+                  
+                  <text x="20" y="30" font-family="JetBrains Mono" font-size="10" fill="#000000">PROJECT 04 — AGRIC-GRAVITY STUDY (DURIAN RUNTUH)</text>
+                  <text x="480" y="270" font-family="JetBrains Mono" font-size="10" fill="#525252" text-anchor="end">RADIAL SECTION</text>
+                  <!-- Angle annotation -->
+                  <path d="M 250 150 L 320 80 M 250 150 L 335 150" stroke="#525252" stroke-width="1" />
+                  <path d="M 290 150 A 40 40 0 0 0 280 120" stroke="#525252" stroke-width="1" fill="none" />
+                  <text x="300" y="140" font-family="JetBrains Mono" font-size="8" fill="#525252">θ = 45°</text>
+                </svg>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                <span class="text-xs text-muted-fg tracking-widest">Project 04 — Agricultural Physics</span>
+                <span class="text-xs text-muted-fg font-italic">February 2026</span>
+              </div>
+              <h3 class="text-2xl font-italic" style="margin-top: 0.5rem; margin-bottom: 1rem;">The Durian Gravity Hypothesis</h3>
+              <p class="text-base text-muted-fg leading-relaxed">
+                An analysis of local gravity and agricultural impact. The team studied the free-fall trajectory of the Durio zibethinus (Durian) fruit, calculating the impact velocity required to trigger a "runtuh" (collapse) event. The research aims to predict harvesting schedules based on gravitational acoustics.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr class="hr-thick">
+    <!-- THE PHILOSOPHY (PULL QUOTE) SECTION -->
+    <section id="philosophy" class="pattern-diagonal">
+      <div class="container">
+        
+        <div class="grid-12">
+          
+          <div class="col-8">
+            <span class="text-xs text-muted-fg tracking-widest" style="display: block; margin-bottom: 2rem;">The Paradigm of Consensus</span>
+            
+            <blockquote class="pull-quote">
+              Betul. Betul. Betul.
+            </blockquote>
+            
+            <div class="view-upin-only" style="margin-top: 3rem;">
+              <h3 class="text-3xl font-italic" style="margin-bottom: 1.5rem;">The Threefold Validation Methodology</h3>
+              <p class="text-lg text-muted-fg leading-relaxed">
+                A validation algorithm developed by Upin. In rural diplomacy, a single assertion of agreement is vulnerable to doubt. A double assertion might be performative. However, a triple assertion ("Betul, betul, betul") establishes an absolute, unbreakable mathematical truth. This three-stage protocol is applied to verify all creative and spatial decisions.
+              </p>
+            </div>
+            <div class="view-ipin-only" style="margin-top: 3rem;">
+              <h3 class="text-3xl font-italic" style="margin-bottom: 1.5rem;">The Fried Chicken Consonance</h3>
+              <p class="text-lg text-muted-fg leading-relaxed">
+                As Ipin notes, consensus is not merely spoken; it is consumed. True alignment in the village is reached when all parties share the crispy skin. If the validation is not backed by sensory chicken output, the agreement remains hollow. The three "betul"s are thus mirrored by the three components of culinary pleasure: crunch, oil, and heat.
+              </p>
+            </div>
+          </div>
+          <div class="col-4" style="display: flex; flex-direction: column; justify-content: center; border: 1px solid var(--border); padding: 2.5rem; background: var(--background);">
+            <span class="text-xs text-muted-fg tracking-widest" style="display: block; margin-bottom: 1rem;">System Metrics</span>
+            <hr class="hr-thin" style="margin-bottom: 1.5rem;">
+            <p class="text-sm text-muted-fg" style="font-family: var(--font-mono); margin-bottom: 1rem;">
+              CODE: B3-TRUTHS<br>
+              STAGES: 3 (TRIPLE)<br>
+              RELIABILITY: 100%<br>
+              COMPATIBILITY: OPAH-LEVEL
+            </p>
+            <hr class="hr-thin" style="margin-top: auto; margin-bottom: 1rem;">
+            <span class="text-xs tracking-widest" style="font-weight: 700;">SECURE SYSTEM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- INVERTED STATS SECTION (Bold Choice #3) -->
+    <section id="stats" style="background-color: var(--foreground); color: var(--background); padding-top: 8rem; padding-bottom: 8rem;">
+      <!-- White vertical texture overlay on dark background -->
+      <div class="pattern-vertical-white" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none;"></div>
+      
+      <div class="container">
+        
+        <div class="stats-grid">
+          
+          <div style="border-left: 1px solid var(--border-light); padding-left: 1.5rem;">
+            <div class="stat-number">01</div>
+            <div class="stat-label text-muted-fg">Strand of Hair (Upin)</div>
+          </div>
+          <div style="border-left: 1px solid var(--border-light); padding-left: 1.5rem;">
+            <div class="stat-number">00</div>
+            <div class="stat-label text-muted-fg">Strands of Hair (Ipin)</div>
+          </div>
+          <div style="border-left: 1px solid var(--border-light); padding-left: 1.5rem;">
+            <div class="stat-number">999+</div>
+            <div class="stat-label text-muted-fg">Chickens Consumed</div>
+          </div>
+          <div style="border-left: 1px solid var(--border-light); padding-left: 1.5rem;">
+            <div class="stat-number">03</div>
+            <div class="stat-label text-muted-fg">Validations Per Statement</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SOUNDBOARD PANEL SECTION (Interactive Custom Element) -->
+    <section id="soundboard" class="pattern-grid">
+      <div class="container">
+        
+        <div style="margin-bottom: 4rem;">
+          <span class="text-xs text-muted-fg tracking-widest">Acoustic Artifacts</span>
+          <h2 class="text-5xl tracking-tight" style="margin-top: 0.5rem;">The Soundboard</h2>
+          <p class="text-base text-muted-fg" style="margin-top: 1rem; max-width: 500px;">
+            A collection of spoken phrases, cataloged as interactive semantic events. Click any block to trigger a textual audio manifestation.
+          </p>
+        </div>
+        <div class="soundboard-grid">
+          
+          <button class="sound-btn" data-quote="Betul, betul, betul!" data-speaker="Upin" aria-label="Play Upin quote: Betul, betul, betul">
+            <span class="text-xs text-muted-fg">01 / VALIDATION SYSTEM</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Betul, betul, betul!"</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY UPIN</span>
+          </button>
+          <button class="sound-btn" data-quote="Ayam goreng!! Nanti Ipin makan banyak-banyak!" data-speaker="Ipin" aria-label="Play Ipin quote: Ayam goreng">
+            <span class="text-xs text-muted-fg">02 / CULINARY MANIFESTO</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Ayam goreng!"</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY IPIN</span>
+          </button>
+          <button class="sound-btn" data-quote="Kak Ros! Upin tak buat bising lah!" data-speaker="Upin" aria-label="Play Upin quote: Kak Ros">
+            <span class="text-xs text-muted-fg">03 / DIPLOMATIC DEFENSE</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Kak Ros marah!"</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY UPIN</span>
+          </button>
+          <button class="sound-btn" data-quote="Opah, Upin dengan Ipin nak keluar main pelepah kelapa..." data-speaker="Twins" aria-label="Play Twins quote: Opah">
+            <span class="text-xs text-muted-fg">04 / KINETIC REQUEST</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Opah sayang..."</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY TWINS</span>
+          </button>
+          <button class="sound-btn" data-quote="Duriang Runtuh dah gugur! Jom kutip!" data-speaker="Ipin" aria-label="Play Ipin quote: Durian Runtuh">
+            <span class="text-xs text-muted-fg">05 / GRAVITY EVENT</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Durian Runtuh!"</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY IPIN</span>
+          </button>
+          <button class="sound-btn" data-quote="Ipin nak tangkap labah-labah besar sembunyi kat pokok." data-speaker="Ipin" aria-label="Play Ipin quote: Spider Capture">
+            <span class="text-xs text-muted-fg">06 / FOREST LOGISTICS</span>
+            <span class="text-2xl font-italic" style="font-weight: 700; margin-top: 1rem;">"Labah-labah!"</span>
+            <span class="text-xs text-muted-fg" style="margin-top: 1.5rem; text-align: right; width: 100%;">BY IPIN</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <hr class="hr-thick">
+    <!-- CONTACT / INQUIRY FORM SECTION -->
+    <section id="inquiry" class="pattern-diagonal">
+      <div class="container">
+        
+        <div class="grid-12">
+          
+          <div class="col-5">
+            <span class="text-xs text-muted-fg tracking-widest">Consultations</span>
+            <h2 class="text-5xl tracking-tight" style="margin-top: 0.5rem; margin-bottom: 2rem;">Inquire</h2>
+            <p class="text-lg text-muted-fg leading-relaxed" style="max-width: 400px;">
+              Request a structural validation audit, culinary consulting, or send a message directly to the Opah & Kak Ros estate in Kampung Durian Runtuh.
+            </p>
+            <div style="margin-top: 3rem;">
+              <span class="text-xs text-muted-fg tracking-widest" style="display: block; margin-bottom: 0.5rem;">Direct Post</span>
+              <p class="text-base font-italic" style="font-weight: 700;">
+                Rumah Opah, Kampung Durian Runtuh,<br>
+                78400, Melaka, Malaysia
+              </p>
+            </div>
+          </div>
+          <div class="col-7">
+            <form id="contact-form" action="#" method="POST" style="border: 2px solid var(--border); padding: 3rem; background-color: var(--background);">
+              
+              <div class="form-group">
+                <label for="name" class="form-label">Your Moniker</label>
+                <input type="text" id="name" name="name" class="form-input" placeholder="e.g. Mail, Ehsan, Fizi" required>
+              </div>
+              <div class="form-group">
+                <label for="subject" class="form-label">Subject of Interest</label>
+                <input type="text" id="subject" name="subject" class="form-input" placeholder="e.g. Chariot construction, Chicken Crispiness" required>
+              </div>
+              <div class="form-group">
+                <label for="message" class="form-label">Detailed Inscription</label>
+                <textarea id="message" name="message" class="form-input" placeholder="State your request with absolute clarity..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Transmit Message &rarr;</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- FINAL CTA SECTION (Inverted, Bold Choice #3 & #10) -->
+    <section id="cta" style="background-color: var(--foreground); color: var(--background); text-align: center; border-top: 4px solid var(--border);">
+      <!-- Radial gradient for CTA texture -->
+      <div class="pattern-radial-white" style="position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none;"></div>
+      
+      <div class="container" style="display: flex; flex-direction: column; align-items: center;">
+        <span class="text-xs text-muted-fg tracking-widest" style="margin-bottom: 2rem;">The Final Validation</span>
+        <h2 class="text-8xl tracking-tighter font-italic" style="margin-bottom: 2rem; max-width: 800px;">
+          Betul, Betul, Betul.
+        </h2>
+        <p class="text-xl text-muted-fg" style="max-width: 600px; margin-bottom: 3rem;">
+          Join the study of structured youth. Let's build, reduce, and validate together in the landscape of rural Malaysia.
+        </p>
+        <a href="#inquiry" class="btn btn-primary" style="background-color: var(--background); color: var(--foreground); font-weight: 700; border: 2px solid var(--background);">
+          Initiate Partnership
+        </a>
+      </div>
+    </section>
+  </main>
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <a href="#" class="nav-logo" style="display: inline-block; margin-bottom: 1rem;">U&I</a>
+        <p class="text-xs text-muted-fg" style="margin-top: 0.5rem;">
+          &copy; 2026 Upin & Ipin Creative Estate. Built in Kampung Durian Runtuh. All Rights Reserved.
+        </p>
+      </div>
+      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <span class="text-xs text-muted-fg" style="font-family: var(--font-mono);">LAT: 2.2023° N, LON: 102.2408° E</span>
+        <span class="text-xs text-muted-fg" style="font-family: var(--font-mono);">ALT: 45m MSL</span>
+      </div>
+    </div>
+  </footer>
+  <!-- Audio-Toast Element (Monospace visual representation of soundboard triggers) -->
+  <div class="audio-toast" id="audio-toast" aria-live="polite">
+    MANIFESTING: "BETUL, BETUL, BETUL!"
+  </div>
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // PERSPECTIVE SWITCHER INTERACTIVITY
+      const body = document.body;
+      const btnUpin = document.getElementById("btn-perspective-upin");
+      const btnIpin = document.getElementById("btn-perspective-ipin");
+      
+      const upinCard = document.getElementById("card-director-upin");
+      const ipinCard = document.getElementById("card-director-ipin");
+      function setPerspective(perspective) {
+        // Toggle body attribute
+        body.setAttribute("data-perspective", perspective);
+        
+        // Update switcher buttons
+        if (perspective === "upin") {
+          btnUpin.classList.add("active");
+          btnUpin.setAttribute("aria-checked", "true");
+          btnIpin.classList.remove("active");
+          btnIpin.setAttribute("aria-checked", "false");
+          
+          // Invert/highlight card styles
+          upinCard.classList.remove("card-standard-hover");
+          upinCard.style.backgroundColor = "var(--foreground)";
+          upinCard.style.color = "var(--background)";
+          
+          ipinCard.classList.add("card-standard-hover");
+          ipinCard.style.backgroundColor = "var(--card)";
+          ipinCard.style.color = "var(--card-foreground)";
+        } else {
+          btnIpin.classList.add("active");
+          btnIpin.setAttribute("aria-checked", "true");
+          btnUpin.classList.remove("active");
+          btnUpin.setAttribute("aria-checked", "false");
+          
+          // Invert/highlight card styles
+          ipinCard.classList.remove("card-standard-hover");
+          ipinCard.style.backgroundColor = "var(--foreground)";
+          ipinCard.style.color = "var(--background)";
+          
+          upinCard.classList.add("card-standard-hover");
+          upinCard.style.backgroundColor = "var(--card)";
+          upinCard.style.color = "var(--card-foreground)";
+        }
+        // Show perspective trigger flash toast
+        triggerToast(`PERSPECTIVE MOUNTED: ${perspective.toUpperCase()} VIEW`);
+      }
+      // Initial card highlight (Upin active by default)
+      setPerspective("upin");
+      // Switcher Button click events
+      btnUpin.addEventListener("click", () => setPerspective("upin"));
+      btnIpin.addEventListener("click", () => setPerspective("ipin"));
+      // AUDIO TOASTER SYSTEM
+      const toast = document.getElementById("audio-toast");
+      let toastTimeout;
+      function triggerToast(message) {
+        clearTimeout(toastTimeout);
+        toast.textContent = message;
+        toast.classList.add("show");
+        
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+      // SOUNDBOARD TRIGGERS
+      const soundButtons = document.querySelectorAll(".sound-btn");
+      soundButtons.forEach(button => {
+        button.addEventListener("click", () => {
+          const quote = button.getAttribute("data-quote");
+          const speaker = button.getAttribute("data-speaker").toUpperCase();
+          
+          // Visual trigger flash
+          button.style.backgroundColor = "var(--foreground)";
+          button.style.color = "var(--background)";
+          
+          setTimeout(() => {
+            button.style.backgroundColor = "";
+            button.style.color = "";
+          }, 100);
+          // Manifest quote toast
+          triggerToast(`${speaker}: "${quote}"`);
+        });
+      });
+      // CONTACT FORM SIMULATED SUBMISSION
+      const form = document.getElementById("contact-form");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        const name = document.getElementById("name").value;
+        const subject = document.getElementById("subject").value;
+        
+        // Visual notification
+        triggerToast(`TRANSMITTED: "${subject}" FROM ${name.toUpperCase()}`);
+        form.reset();
+      });
+      // Keyboard focus-visible tracking helper (enhances outlines for accessibility)
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Tab") {
+          body.classList.add("keyboard-navigation");
+        }
+      });
+      window.addEventListener("mousedown", () => {
+        body.classList.remove("keyboard-navigation");
+      });
+    });
+  </script>
+</body>
+</html>
